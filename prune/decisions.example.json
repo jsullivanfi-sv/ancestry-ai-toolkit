@@ -1,0 +1,9 @@
+{
+  "_comment": "Optional manual decisions for build_delete_list.py. Copy to $GENEALOGY_DATA_DIR/prune/decisions.json. Person ids below are invented.",
+  "already_gone": [],
+  "reclass_unproven": {
+    "100000000901": "Example Person (b. 1515): the only attached record is a marriage from 1828, which cannot be theirs"
+  },
+  "protected_line": ["100000000910", "100000000911"],
+  "drop_above": null
+}

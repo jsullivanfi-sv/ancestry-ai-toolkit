@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration and private rules
+.env
+sanitize/privacy_rules.json
+prune/decisions.json
+
+# Working data: never commit trees, logs or exports
+genealogy-data/
+*.ged
+*.gedcom
+changes.jsonl
+*.zip
+sanitized/
+clean/
+sanitize-report.txt
+
+# Browser profile
+.chrome-genealogy/
+
+# OS
+.DS_Store

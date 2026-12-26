@@ -1,0 +1,36 @@
+{
+  "_comment": "Example privacy rules with invented people. Copy to privacy_rules.json (git-ignored) and put your own patterns there. Paths are relative to this file.",
+  "sources": [
+    "examples/jane-doe-family-stories.md",
+    "examples/smith-family-notes.md",
+    "examples/private-plan.md"
+  ],
+  "exclude": {
+    "examples/private-plan.md": "private working page (plans, orders, admin notes)"
+  },
+  "swap": {},
+  "global": [
+    {"action": "line", "pattern": "(?i)do not share|held back"},
+    {"action": "line", "pattern": "held-back-photo-example\\.jpg"}
+  ],
+  "files": {
+    "jane-doe-family-stories.md": [
+      {"action": "block", "pattern": "^- \\*\\*Jane arrives"},
+      {"action": "sub", "pattern": ", the day before Jane was born", "repl": ""},
+      {"action": "sub", "pattern": " of Example Road", "repl": ""}
+    ],
+    "smith-family-notes.md": [
+      {"action": "line", "pattern": "(?i)is Jane Doe still living"},
+      {"action": "section", "pattern": "^## Files"}
+    ]
+  },
+  "scan": {
+    "email": "[\\w.+-]+@[\\w-]+\\.[a-z]{2,}",
+    "phone": "(?<![\\d-])\\(?\\d{3}\\)?[ .-]\\d{3}[ .-]\\d{4}(?![\\d-])",
+    "street_address": "(?i)\\b\\d{1,5} [A-Z][a-z]+ (street|st|road|rd|avenue|ave|lane|ln)\\b",
+    "living_flag": "(?i)\\b(is|are|still) living\\b|living (person|people|relatives)",
+    "living_names": "\\b(Jane Doe|John Smith)\\b",
+    "money_admin": "(?i)invoice|payment|order confirmation",
+    "secrets": "(?i)password|api[_ -]?key|\\btoken\\b|credential"
+  }
+}
